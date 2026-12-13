@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arbre JJB</title>
+<meta name="description" content="Ton arbre de techniques de JJB et de grappling : positions, statuts, notes, plan de travail.">
+<meta name="theme-color" content="#2350d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Arbre JJB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4f8,#0a0e14);--sf:light-dark(#ffffff,#131a24);--sf2:light-dark(#eaeef4,#1b2331);--ink:light-dark(#0e141d,#e9eef5);--mut:light-dark(#5a6576,#909cae);--line:light-dark(#e0e5ec,#243041);
+--br:light-dark(#2350d8,#6f94ff);--brd:light-dark(#1b3fae,#9db6ff);
+--f:light-dark(#18a058,#38cc7b);--p:light-dark(#d89200,#f2b636);--w:light-dark(#e1403d,#ff6c68);--t:var(--br);--n:light-dark(#9aa3b0,#5a6678);
+--fT:light-dark(#0e7a40,#5fdc95);--pT:light-dark(#8a5a00,#f5c560);--wT:light-dark(#b52f2c,#ff8a86);
+--sh:0 1px 2px rgb(14 20 29/.05),0 8px 24px rgb(14 20 29/.06);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--sh:0 0 0 1px #1f2836}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--br)}
+:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+svg{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* barre du haut */
+.top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:6px;min-height:calc(52px + var(--top));padding:calc(var(--top) + 6px) max(12px,calc((100% - 620px)/2 + 12px)) 6px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}
+.top .tt{font:700 20px/1.1 "Barlow Condensed",Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+.back{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 10px 0 2px;border:0;background:none;color:var(--br);font-weight:600;font-size:16px}
+.back svg{width:24px;height:24px}
+.back[hidden]{display:none}
+
+main{max-width:620px;margin:0 auto;padding:4px 16px calc(100px + var(--bot))}
+main.in{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 max(0px,calc((100% - 620px)/2)) var(--bot);background:color-mix(in srgb,var(--sf) 90%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600}
+.tabs svg{width:25px;height:25px}
+.tabs a[aria-current=page]{color:var(--br)}
+
+/* éléments communs */
+.bar{display:flex;gap:2px;height:8px}
+.bar i{display:block;height:100%;border-radius:99px;min-width:4px}
+.s-f{background:var(--f)}.s-p{background:var(--p)}.s-w{background:var(--w)}.s-t{background:color-mix(in srgb,var(--t) 38%,transparent)}.s-n{background:var(--n)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.d-f{background:var(--f)}.d-p{background:var(--p)}.d-w{background:var(--w)}.d-t{border:2px dashed var(--t)}.d-n{background:var(--n)}
+.pill{font-size:12.5px;font-weight:700;line-height:1;padding:7px 10px;border-radius:99px;white-space:nowrap}
+.pl-f{background:color-mix(in srgb,var(--f) 15%,transparent);color:var(--fT)}
+.pl-p{background:color-mix(in srgb,var(--p) 18%,transparent);color:var(--pT)}
+.pl-w{background:color-mix(in srgb,var(--w) 14%,transparent);color:var(--wT)}
+.pl-t{border:1.5px dashed var(--t);color:var(--t);padding:5.5px 9px}
+.pl-n{background:var(--sf2);color:var(--mut)}
+.bd{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:99px;background:var(--sf2);color:var(--mut)}
+.bd.me{background:var(--ink);color:var(--bg)}
+.bd.pr{background:color-mix(in srgb,var(--w) 14%,transparent);color:var(--wT)}
+.sec{font-size:23px;font-weight:700;margin:28px 2px 10px;display:flex;align-items:baseline;gap:8px}
+.sec span{font:600 14px Barlow,sans-serif;color:var(--mut)}
+.sec.sm{font-size:19px;margin:22px 2px 8px}
+.secd{margin:-6px 2px 10px;color:var(--mut);font-size:14.5px}
+.list{display:grid;gap:8px}
+.lbl{font-size:14px;font-weight:600;color:var(--mut);margin:18px 2px 8px}
+.empty{color:var(--mut);text-align:center;padding:24px 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--sf);font-weight:600;font-size:14.5px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip svg{width:18px;height:18px}
+.chip.go{border-color:color-mix(in srgb,var(--br) 40%,var(--line));color:var(--br)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:0;background:var(--br);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.btn svg{width:20px;height:20px}
+.btn.alt{background:var(--sf2);color:var(--ink)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.danger{color:var(--wT)}
+.btn:disabled{opacity:.5}
+.card{background:var(--sf);border-radius:18px;box-shadow:var(--sh);padding:16px}
+textarea,input[type=text],input[type=search],select{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--sf);font-size:16px;padding:12px 14px}
+textarea{min-height:96px;resize:vertical;display:block}
+input[type=search]{min-height:50px}
+select{min-height:50px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+</style>
+</head>
+<body>
+
+<header class="top"><button class="back" id="back" type="button" hidden aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>Retour</button><span class="tt" id="tt">Arbre JJB</span></header>
+
+<style>
+/* accueil */
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:24px;padding:20px 20px 18px;background:radial-gradient(120% 120% at 100% 0%,rgb(255 255 255/.2),transparent 55%),#2350d8;box-shadow:0 10px 30px rgb(35 80 216/.25);margin-top:6px}
+.hero p{margin:0;font-size:15px;opacity:.85}
+.big{display:flex;align-items:flex-end;gap:12px;margin:6px 0 14px}
+.big b{font:700 76px/.85 "Barlow Condensed",Barlow,sans-serif}
+.big span{font-size:16px;line-height:1.25;padding-bottom:4px;opacity:.95}
+.hero .bar{height:10px}
+.hero .bar i.s-t{background:rgb(255 255 255/.55)}.hero .bar i.s-n{background:rgb(255 255 255/.25)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.hero .d-t{border-color:#fff}.hero .d-n{background:rgb(255 255 255/.4)}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.mini{flex:0 0 68%;max-width:250px;scroll-snap-align:start;text-align:left;border:0;background:var(--sf);border-radius:18px;box-shadow:var(--sh);padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;min-height:108px}
+.mini b{font:700 19px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.mini .pill{align-self:flex-start}
+.mini small{color:var(--mut);font-size:13.5px;margin-top:auto}
+.prow{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;gap:14px;align-items:center;width:100%;text-align:left;border:0;background:var(--sf);border-radius:18px;box-shadow:var(--sh);padding:14px 12px 14px 14px}
+.prow b{display:block;font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.prow small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.prow .bar{height:6px;margin-top:9px}
+.prow>svg:last-child,.trow>svg:last-child{width:20px;height:20px;color:var(--mut)}
+.ring{width:48px;height:48px}
+.ring .rt{stroke:var(--sf2)}.ring .rv{stroke:var(--f)}
+.ring text{font:700 12.5px Barlow,sans-serif;fill:var(--ink)}
+.prow:active,.trow:active,.mini:active{transform:scale(.985)}
+.prow,.trow,.mini{transition:transform .12s}
+</style>
+
+<style>
+/* position */
+.phead{padding:6px 2px 4px}
+.side{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--br)}
+.phead h1{font-size:42px}
+.phead .bar{margin:14px 0 8px;height:8px}
+.pc{margin:0;color:var(--mut);font-size:14.5px}
+.feel{margin-top:14px}
+.feel b{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+.trow{display:grid;grid-template-columns:5px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:12px 12px 12px 0;min-height:64px}
+.trow .sb{align-self:stretch;border-radius:0 4px 4px 0}
+.trow .sb.s-t{background:none;border-left:3px dashed var(--t)}
+.trow strong{display:block;font-size:16.5px;font-weight:600;line-height:1.25}
+.trow .bds{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+details.notes{margin-top:12px}
+details.notes summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;background:var(--sf);border-radius:16px;box-shadow:var(--sh);font-weight:600;cursor:pointer}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes summary small{color:var(--mut);font-weight:500}
+details.notes[open] summary{border-radius:16px 16px 0 0;box-shadow:none}
+details.notes textarea{border-radius:0 0 16px 16px;border-top:0}
+.addb{margin-top:18px}
+</style>
+
+<style>
+/* plan, recherche, progrès */
+.intro{margin:6px 2px 0;color:var(--mut)}
+.done{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:14.5px;color:var(--fT);font-weight:600}
+.sbox{position:sticky;top:calc(52px + var(--top));z-index:5;background:var(--bg);padding:6px 0 8px;margin:0 -2px}
+.tog{display:flex;gap:8px;margin-top:4px}
+.grp{font:600 14px Barlow,sans-serif;color:var(--mut);margin:18px 2px 8px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:0;text-align:left;background:var(--sf);border-radius:18px;box-shadow:var(--sh);padding:14px 16px;min-height:96px}
+.tile b{font:700 40px/1 "Barlow Condensed",Barlow,sans-serif}
+.tile span{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600}
+.prog{display:grid;gap:12px}
+.pr2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border:0;background:none;text-align:left;padding:2px 0}
+.pr2 .bar{grid-column:1/-1;height:7px}
+.pr2 span{font-size:15px;font-weight:600}
+.pr2 small{color:var(--mut);font-size:13.5px}
+.stack{display:grid;gap:10px}
+.card h3{font-size:22px;margin-bottom:6px}
+.card p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.small{font-size:13.5px;color:var(--mut)}
+</style>
+
+<main id="view"></main>
+
+<style>
+/* feuille (fiche technique) */
+.sheet{position:fixed;inset:0;z-index:30;visibility:hidden;transition:visibility 0s .3s}
+.sheet.open{visibility:visible;transition:none}
+.scrim{position:absolute;inset:0;background:rgb(5 8 14/.46);opacity:0;transition:opacity .28s}
+.sheet.open .scrim{opacity:1}
+.panel{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:620px;max-height:calc(100% - var(--top) - 18px);display:flex;flex-direction:column;background:var(--sf);border-radius:26px 26px 0 0;transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.85,.25,1);padding-bottom:var(--bot);box-shadow:0 -10px 40px rgb(0 0 0/.18)}
+.sheet.open .panel{transform:none}
+.panel.drag{transition:none}
+.grab{display:flex;justify-content:center;padding:10px 0 8px;touch-action:none;cursor:grab}
+.grab span{width:42px;height:5px;border-radius:3px;background:var(--line)}
+.sc{overflow:auto;overscroll-behavior:contain;padding:2px 20px 26px}
+.sc h2{font-size:32px;margin:2px 0 8px}
+.sc .bds{display:flex;flex-wrap:wrap;gap:5px}
+.tip{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--sf2);font-size:15.5px}
+.stl{display:grid;gap:8px}
+.sto{display:grid;grid-template-columns:auto minmax(0,1fr) 22px;align-items:center;gap:12px;width:100%;min-height:58px;text-align:left;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--sf)}
+.sto b{display:block;font-weight:700;font-size:16px;line-height:1.2}
+.sto small{display:block;color:var(--mut);font-size:13.5px}
+.sto .ck{width:22px;height:22px;opacity:0}
+.sto[aria-pressed=true] .ck{opacity:1}
+.sto.s-f,.sto.s-p,.sto.s-w,.sto.s-t,.sto.s-n{background:var(--sf)}
+.sto.s-f[aria-pressed=true]{border-color:var(--f);background:color-mix(in srgb,var(--f) 9%,var(--sf));color:var(--ink)}
+.sto.s-p[aria-pressed=true]{border-color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--sf))}
+.sto.s-w[aria-pressed=true]{border-color:var(--w);background:color-mix(in srgb,var(--w) 8%,var(--sf))}
+.sto.s-t[aria-pressed=true]{border-color:var(--t);border-style:dashed;background:color-mix(in srgb,var(--t) 7%,var(--sf))}
+.sto.s-n[aria-pressed=true]{border-color:var(--n);background:var(--sf2)}
+.sto.s-f .ck{color:var(--f)}.sto.s-p .ck{color:var(--p)}.sto.s-w .ck{color:var(--w)}.sto.s-t .ck{color:var(--t)}.sto.s-n .ck{color:var(--n)}
+.saved{font-size:13px;color:var(--mut);margin:6px 2px 0;min-height:18px}
+.acts{display:grid;gap:10px;margin-top:20px}
+.ask{display:grid;gap:10px;margin-top:10px;padding:14px;border-radius:16px;background:var(--sf2)}
+.ask[hidden]{display:none}
+.ask p{margin:0;font-size:14px;color:var(--mut)}
+.ask textarea{min-height:80px}
+.form{display:grid;gap:10px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(76px + var(--bot));z-index:40;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 8px 30px rgb(0 0 0/.25);transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<div id="sheet" class="sheet" aria-hidden="true">
+<div class="scrim" data-close="1"></div>
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+<div class="grab" id="grab"><span></span></div>
+<div class="sc" id="sc"></div>
+</div>
+</div>
+
+<nav class="tabs" aria-label="Navigation">
+<a href="#/" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M7.4 16.6 16.6 7.4M8 18.5h8M18.5 8v8"/></svg>Carte</a>
+<a href="#/plan" data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Plan</a>
+<a href="#/chercher" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Chercher</a>
+<a href="#/progres" data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V5M19 20v-11"/></svg>Progrès</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const P=[
+["deb","Debout","Debout",0,"Snap down et tirage de garde très courants. La lutte et les projections sont à construire."],
+["fhl","Front headlock & tortue","Dessus",1,"Très courant après le snap down : la guillotine et la prise de dos marchent souvent."],
+["gf","Garde fermée","Dessous",1,"À l'aise : guillotine, ciseaux vers la montée, prise de dos parfois. L'armbar ne tient pas : ils sortent."],
+["dg","Demi-garde","Dessous",1,"À l'aise selon le partenaire : tu prends souvent le dos, mais certains profils te passent."],
+["go","Garde ouverte / butterfly","Dessous",1,"Pas encore dans ton jeu. Utile en no-gi quand on t'empêche de fermer la garde."],
+["pas","Passage de garde","Dessus",1,"À l'aise : double underhook, smash, jump pass, back step. Tu finis en contrôle latéral, puis en montée."],
+["cl","Contrôle latéral","Dessus",2,"Ton étape avant la montée. Peu d'attaques directes pour l'instant."],
+["mt","Montée","Dessus",2,"Peu à l'aise : tu y arrives souvent, mais on te renverse quand tu attaques. Priorité : la stabilité."],
+["dos","Dos","Dessus",2,"Très à l'aise : peu de gens en sortent. Plusieurs chemins y mènent, c'est le cœur de ton jeu."],
+["jb","Jambes (no-gi)","Neutre",2,"Pas encore dans ton jeu. Dépend du règlement de tes compètes et de l'avis de ton coach."],
+["dcl","Sous le contrôle latéral","Défense",3,"Tes sorties : garde tes statuts à jour pour voir où tu en es."],
+["dmt","Sous la montée","Défense",3,"Tes sorties : garde tes statuts à jour pour voir où tu en es."],
+["ddos","Dos pris","Défense",3,"Tes sorties : garde tes statuts à jour pour voir où tu en es."],
+["dsub","Défense des soumissions","Défense",3,"Être difficile à finir compte beaucoup pour la ceinture bleue."]
+].map(([id,name,side,col,feel])=>({id,name,side,col,feel}));
+const T=[
+["snap","deb","e","Snap down","fhl","f",1,"","Casse sa posture en tirant sa tête vers le bas quand il avance ou se penche, puis verrouille le front headlock."],
+["pull","deb","e","Tirer la garde","gf","f",1,"","Tire en gardant un contrôle (poignet, nuque) pour ne pas lui offrir un passage gratuit."],
+["dleg","deb","e","Double leg","pas","w",0,"P","Change de niveau, pas de pénétration, tête contre ses côtes. Mets une genouillère pour protéger ta rotule."],
+["sleg","deb","e","Single leg","pas","w",0,"","Attaque la jambe avant, tête à l'intérieur, puis finis en courant ou en tournant."],
+["adst","deb","t","Arm drag debout","dos","p",0,"","Tire son bras en travers et passe derrière : mène au dos ou au single leg."],
+["blk","deb","e","Body lock + ouchi gari","pas","w",0,"","Mains jointes autour de sa taille, fauche sa jambe de l'intérieur : une projection simple en no-gi."],
+["resh","deb","e","Snap down puis re-shot","pas","w",0,"","S'il se relève pour fuir ton snap down, il expose ses jambes : enchaîne un double leg."],
+["seoi","deb","e","Projections au kimono (osoto gari, seoi nage)","pas","w",0,"g","Avec les grips du kimono, les projections de judo deviennent bien plus accessibles."],
+["spr","deb","d","Sprawl","fhl","f",0,"","Hanches au sol, jambes en arrière, poids sur ses épaules : sa tentative de jambe devient ton front headlock."],
+["hf","deb","d","Combat des mains","","f",0,"","Contrôle ses poignets avant qu'il contrôle les tiens : c'est ce qui décide qui attaque en premier."],
+
+["guil1","fhl","s","Guillotine","","f",1,"","Ta soumission n°1. Bras haut sous le menton, coude serré, finis en ouvrant la poitrine et en poussant les hanches."],
+["gob","fhl","t","Prise de dos (go-behind)","dos","f",1,"","Tourne autour en gardant la tête contrôlée, puis ceinture de sécurité (seatbelt) et crochets."],
+["darce","fhl","s","D'Arce","","w",1,"","Presque jamais placée. Bras sous son aisselle puis devant son cou, et rampe vers son côté pour serrer."],
+["anac","fhl","s","Anaconda","","w",0,"","Même famille que le D'Arce, mais l'entrée passe sous la gorge et tu roules sous lui pour finir."],
+["armin","fhl","s","Guillotine bras dedans (arm-in)","","w",0,"","Quand il défend en glissant un bras : garde ce bras dans l'étreinte et finis sur le côté."],
+["turt","fhl","t","Tortue vers le dos","dos","f",0,"","S'il se met en boule : seatbelt, un crochet, puis fais-le rouler vers toi."],
+["clock","fhl","s","Clock choke","","w",0,"g","Sur la tortue, avec le col : tu marches autour de sa tête comme une aiguille de montre."],
+
+["guil2","gf","s","Guillotine","","f",1,"","Finit souvent là. Lance-la dès qu'il baisse la tête ou pose une main au sol."],
+["sciss","gf","r","Renversement aux ciseaux","mt","f",1,"","Ton renversement principal : tu arrives souvent en montée. Casse son équilibre vers l'avant avant de couper."],
+["adrag","gf","t","Arm drag","dos","p",1,"","Marche parfois. Tire son bras en travers de ton corps, assieds-toi et grimpe sur son dos."],
+["uh","gf","t","Underhook vers le dos","dos","p",1,"","Marche parfois. Assieds-toi sur le côté, prends le dessous de son bras et sors derrière lui."],
+["tri","gf","s","Triangle","","p",1,"","Un bras dedans, un bras dehors. Tire le bras piégé en travers et prends l'angle, tête vers son bras libre."],
+["arm","gf","s","Armbar","","w",1,"P","Ils sortent facilement : genoux serrés, hanches collées à son épaule, pouce de sa main vers le haut, contrôle le bras avant de basculer."],
+["hipb","gf","r","Hip bump","mt","f",0,"P","Assieds-toi, une main au sol, hanche contre son épaule. S'il recule le bras : guillotine. Combo classique avec la kimura."],
+["kim","gf","s","Kimura","","f",0,"","Le troisième élément du trio hip bump, guillotine, kimura : quand il pose une main au sol."],
+["omo","gf","s","Omoplata","","w",0,"","Quand le bras sort du triangle, tourne ta tête vers son bras piégé. Sert aussi de renversement."],
+["flow","gf","r","Flower sweep","mt","w",0,"","Contrôle un bras et une jambe, balance ta jambe comme un pendule pour le faire tomber."],
+["xcol","gf","s","Étranglement au col croisé","","p",0,"g","Les deux mains profondes dans le col, coudes vers le sol."],
+
+["dgb","dg","t","Prise de dos","dos","p",1,"","Souvent, selon le partenaire. Underhook, puis sors sur le côté pour aller derrière."],
+["oss","dg","r","Old school sweep","cl","n",0,"","Underhook et contrôle de sa cheville : il tombe et tu remontes en contrôle latéral."],
+["dogf","dg","t","Dogfight (remonter sur les genoux)","pas","w",0,"","Avec l'underhook, remonte sur un genou : mène au single leg ou au dos."],
+["ks","dg","d","Bouclier du genou (knee shield)","","f",0,"P","Garde la distance contre les profils qui écrasent : c'est là qu'on te passe aujourd'hui."],
+["lock","dg","d","Lockdown","","f",0,"","Verrouille sa jambe avec les tiennes pour bloquer son passage et préparer un renversement."],
+["kimdg","dg","s","Kimura depuis la demi-garde","","w",0,"","Quand il pose la main au sol pour se stabiliser."],
+
+["bfs","go","r","Renversement butterfly","cl","f",0,"","Underhook, crochet sous sa cuisse, tombe sur le côté et soulève : idéal en no-gi."],
+["bfad","go","t","Arm drag depuis la butterfly","dos","w",0,"","Assis, tire son bras en travers et prends le dos : relie ta garde à ton point fort."],
+["sguil","go","s","Guillotine assise","","w",0,"","S'il plonge la tête en passant : prolonge ton arme n°1 dans la garde ouverte."],
+["slx","go","t","Entrée dans les jambes (single leg X)","jb","f",0,"r","Porte d'entrée vers les clés de jambes, selon le règlement."],
+["ret","go","d","Récupération de garde (cadres, pivot)","","f",0,"","Bras en cadre et pivot des hanches pour remettre tes jambes entre vous."],
+["dlr","go","t","De la Riva, spider","","w",0,"g","Gardes au kimono qui contrôlent la distance grâce aux grips."],
+
+["du","pas","p","Double underhook (stack pass)","cl","f",1,"","Plie-le sur ses épaules, puis contourne ses jambes."],
+["smash","pas","p","Smash pass","cl","f",1,"","Écrase ses genoux d'un côté et passe de l'autre."],
+["jump","pas","p","Jump pass","cl","f",1,"","Passage dynamique par-dessus ses jambes."],
+["bstep","pas","p","Back step","cl","f",1,"","Depuis la demi-garde, tourne le dos pour libérer ta jambe."],
+["kcut","pas","p","Knee cut","cl","p",0,"","Ton genou glisse en travers de sa cuisse avec un underhook : un passage de base très fiable."],
+["toreando","pas","p","Toreando","cl","p",0,"","Contrôle ses genoux et contourne sur le côté, sans contact prolongé."],
+["blp","pas","p","Body lock pass","cl","n",0,"","Mains jointes autour de sa taille : très fort en no-gi contre les gardes actives."],
+["ldrag","pas","p","Leg drag","dos","w",0,"","Tire ses jambes en travers de ton corps : mène souvent au dos."],
+
+["climt","cl","t","Passage en montée","mt","f",1,"","Ton chemin habituel : contrôle latéral, puis montée."],
+["kob","cl","t","Genou sur le ventre","mt","f",0,"","Position de transition qui garde la pression et ouvre la montée ou l'armbar."],
+["clkim","cl","s","Kimura","","f",0,"","Quand il défend avec le bras éloigné."],
+["amer","cl","s","Americana","","f",0,"","Son bras plié au sol, tu le tournes comme une manivelle."],
+["at","cl","s","Étranglement bras-tête (arm triangle)","","f",0,"","Son bras contre son propre cou : passe du côté opposé pour serrer."],
+["cldos","cl","t","Tortue vers le dos","dos","f",0,"","S'il te tourne le dos pour fuir : seatbelt et crochets."],
+["clctl","cl","c","Contrôle : hanches basses, tête et bras","","f",0,"","La stabilité d'abord : si tu le tiens bien, la montée vient toute seule."],
+["base","cl","s","Étranglement baseball","","w",0,"g","Deux mains dans le col, rotation : très rapide depuis le contrôle latéral."],
+
+["gift","mt","t","Bras devant le visage vers le dos","dos","f",1,"","Ton plan principal : passe son bras devant son visage, attrape son poignet derrière sa tête, puis tourne vers le dos."],
+["ezek","mt","s","Ezekiel","","p",1,"","Parfois. Un avant-bras derrière sa nuque, l'autre en travers de sa gorge."],
+["low","mt","c","Montée basse et crochets","","w",0,"P","Priorité n°1. Hanches lourdes, jambes crochetées : n'attaque que quand il ne peut plus ponter."],
+["high","mt","c","Montée haute","","f",0,"","Remonte sous ses aisselles : il ne peut plus ponter, et l'armbar s'ouvre."],
+["smt","mt","s","S-mount vers l'armbar","","w",0,"P","Une jambe pliée sous son épaule : l'armbar le plus solide depuis la montée."],
+["mtat","mt","s","Étranglement bras-tête","","p",0,"","Comme depuis le contrôle latéral, quand il pousse avec un bras."],
+["tech","mt","t","Montée technique vers le dos","dos","p",0,"","Quand il se tourne pour fuir : suis-le et prends le dos."],
+
+["rnc","dos","s","Étranglement arrière (RNC)","","f",1,"","Ta soumission n°2 : peu de gens en sortent. Coude sous le menton, main derrière sa tête."],
+["bt","dos","c","Body triangle","","f",0,"","Tes jambes en triangle autour de sa taille : plus stable que les crochets."],
+["short","dos","s","Étranglement court (sur la mâchoire)","","f",0,"","Quand il rentre bien le menton : serre sur la mâchoire en attendant l'ouverture."],
+["dosarm","dos","s","Armbar depuis le dos","","w",0,"","Quand il défend l'étranglement en tirant ton bras : prends le sien."],
+["dosmt","dos","t","Retour en montée","mt","f",0,"","S'il s'échappe vers ton crochet du dessous, passe en montée au lieu de perdre la position."],
+["bow","dos","s","Bow and arrow","","w",0,"g","Au kimono, col et pantalon : l'étranglement le plus fort depuis le dos."],
+
+["sal","jb","s","Clé de cheville droite","","f",0,"","La clé de jambe de base, autorisée dans la plupart des règlements : commence par celle-là."],
+["ashi","jb","c","Contrôle des jambes (ashi garami)","","f",0,"r","La position de base pour attaquer les jambes. Vérifie ce qui est autorisé dans ta catégorie."],
+["heel","jb","s","Heel hook","","t",0,"r","Très efficace mais souvent interdit aux débutants, et blessures graves possibles : à apprendre seulement avec ton coach."],
+["toe","jb","s","Toe hold","","t",0,"r","Selon le règlement de ta catégorie."],
+["hdef","jb","d","Défense : cacher le talon","","t",0,"P","Même sans attaquer les jambes, apprends à les défendre : c'est là que se font les pires blessures."],
+
+["shrimp","dcl","d","Cadres et sortie de hanche","gf","f",0,"","Avant-bras en cadre contre son cou et sa hanche, puis crevette pour remettre ta garde."],
+["knees","dcl","d","Retour sur les genoux (underhook)","deb","w",0,"","Prends l'underhook et remonte sur les genoux : tu repars en lutte."],
+["blkm","dcl","d","Bloquer le passage en montée","","f",0,"","Garde ton genou entre vous pour l'empêcher de monter."],
+
+["upa","dmt","d","Upa (pont et roulade)","pas","f",0,"","Piège un bras et la jambe du même côté, pont puissant : tu te retrouves dans sa garde."],
+["ek","dmt","d","Sortie coude-genou","dg","f",0,"","Coude contre genou pour créer de l'espace et récupérer la demi-garde."],
+["nopush","dmt","d","Coudes collés, pas de bras tendus","","f",0,"","Pousser bras tendus, c'est lui offrir l'armbar."],
+
+["hfd","ddos","d","Défense du cou (deux mains contre une)","","f",0,"","Tes deux mains contre son bras qui étrangle, menton rentré."],
+["esc","ddos","d","Épaules au sol, puis se retourner","gf","f",0,"","Après le combat des mains, amène tes épaules au sol, retire un crochet et retourne-toi face à lui."],
+["btd","ddos","d","Défense du body triangle","","w",0,"","Croise tes chevilles sur la sienne et presse pour ouvrir son triangle."],
+
+["dguil","dsub","d","Défense guillotine","","f",0,"","Combat des mains sur son poignet, menton rentré, et passe sa garde pour lui retirer l'angle."],
+["dtri","dsub","d","Défense triangle","","w",0,"","Relève la tête, coude piégé vers l'intérieur, et déplace-toi vers ton bras piégé pour lui retirer l'angle."],
+["darm","dsub","d","Défense armbar","","f",0,"","Joins tes mains pour l'empêcher d'étendre, puis tourne ton bras et roule vers sa tête (sortie hitchhiker)."],
+["dkim","dsub","d","Défense kimura, americana","","f",0,"","Attrape ta propre cuisse ou ta main, coude collé au corps."]
+].map(([id,pos,kind,name,to,s,mine,fl,tip])=>({id,pos,kind,name,to,s,mine:!!mine,gi:fl.includes('g'),rules:fl.includes('r'),pri:fl.includes('P'),tip}));
+const EN={"snap": "snap down to front headlock", "pull": "guard pull no gi", "dleg": "double leg takedown", "sleg": "single leg takedown", "adst": "standing arm drag to back take", "blk": "body lock ouchi gari takedown", "resh": "snap down re shot double leg", "seoi": "osoto gari seoi nage gi", "spr": "sprawl takedown defense", "hf": "hand fighting grappling", "guil1": "guillotine from front headlock", "gob": "go behind from front headlock back take", "darce": "darce choke front headlock", "anac": "anaconda choke", "armin": "arm in guillotine", "turt": "turtle back take seatbelt", "clock": "clock choke turtle gi", "guil2": "guillotine from closed guard", "sciss": "scissor sweep closed guard", "adrag": "arm drag closed guard back take", "uh": "closed guard sit up underhook back take", "tri": "triangle choke closed guard details", "arm": "armbar from closed guard details", "hipb": "hip bump sweep guillotine kimura combo", "kim": "kimura from closed guard", "omo": "omoplata from closed guard", "flow": "flower sweep pendulum sweep", "xcol": "cross collar choke closed guard gi", "dgb": "half guard underhook back take", "oss": "old school sweep half guard", "dogf": "half guard dogfight", "ks": "knee shield half guard", "lock": "lockdown half guard", "kimdg": "kimura from bottom half guard", "bfs": "butterfly sweep", "bfad": "butterfly guard arm drag back take", "sguil": "seated guard guillotine", "slx": "single leg x entry", "ret": "guard retention frames hip escape", "dlr": "de la riva spider guard basics gi", "du": "double under pass stack pass", "smash": "smash pass", "jump": "jump pass", "bstep": "back step pass half guard", "kcut": "knee cut pass", "toreando": "toreando pass", "blp": "body lock pass no gi", "ldrag": "leg drag pass", "climt": "side control to mount transition", "kob": "knee on belly", "clkim": "kimura from side control", "amer": "americana from side control", "at": "arm triangle choke", "cldos": "side control turtle back take", "clctl": "side control pressure control", "base": "baseball bat choke gi", "gift": "mount gift wrap back take", "ezek": "ezekiel choke mount no gi", "low": "low mount grapevine control", "high": "high mount control", "smt": "s mount armbar", "mtat": "arm triangle from mount", "tech": "technical mount back take", "rnc": "rear naked choke details", "bt": "body triangle back control", "short": "short choke rear naked choke jaw", "dosarm": "armbar from back control", "dosmt": "back control to mount transition", "bow": "bow and arrow choke gi", "sal": "straight ankle lock", "ashi": "ashi garami basics", "heel": "heel hook basics safety", "toe": "toe hold", "hdef": "heel hook defense", "shrimp": "side control escape frames", "knees": "side control escape to knees", "blkm": "stop mount from side control bottom", "upa": "upa mount escape bridge and roll", "ek": "elbow knee mount escape", "nopush": "mount defense mistakes pushing", "hfd": "back control defense hand fighting", "esc": "back control escape", "btd": "body triangle escape", "dguil": "guillotine defense", "dtri": "triangle choke defense escape", "darm": "armbar escape hitchhiker", "dkim": "kimura defense"};
+const ST=[['f','Fiable','Ça marche souvent'],['p','Parfois','Selon le partenaire'],['w','À travailler','Point faible à corriger'],['t','À tester','Pas encore essayé'],['n','Pas évalué','Pas encore noté']];
+const SL=Object.fromEntries(ST.map(s=>[s[0],s[1]]));
+const SLP={f:['fiable','fiables'],p:['parfois','parfois'],w:['à travailler','à travailler'],t:['à tester','à tester'],n:['pas évaluée','pas évaluées']};
+const KIND={c:'Contrôle',e:'Entrées',t:'Transitions',r:'Renversements',p:'Passages',s:'Soumissions',d:'Défense et sorties'};
+const KIND1={c:'Contrôle',e:'Entrée',t:'Transition',r:'Renversement',p:'Passage',s:'Soumission',d:'Défense'};
+const KO=['c','e','t','r','p','s','d'];
+const COLS=[['Debout','Comment tu amènes le combat au sol'],['Départs au sol','Gardes, front headlock et passage'],['Contrôle et finitions','Là où tu finis tes combats'],['Défense et sorties','Quand c’est toi qui es en danger']];
+const PB=Object.fromEntries(P.map(p=>[p.id,p]));
+const KEY='arbre-jjb-app-v1';
+const IC={
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+ check:'<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+ play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.3-4.4a8 8 0 1 1 15.2-4.1z"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
+};
+
+/* ---------- état ---------- */
+let S={prog:{},posN:{},cust:{}};
+const F={f:null,mine:false,gi:true,q:''};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>String(v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const okS=v=>['f','p','w','t','n'].includes(v)?v:null;
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+const posName=id=>PB[id]?PB[id].name:'';
+
+function clean(L){
+  const o={prog:{},posN:{},cust:{}};
+  if(!L||typeof L!=='object')return o;
+  for(const [id,d] of Object.entries(L.prog||{})){if(d&&okS(d.s))o.prog[id]={s:d.s,n:typeof d.n==='string'?d.n.slice(0,5000):''}}
+  for(const [id,n] of Object.entries(L.posN||{})){if(typeof n==='string'&&PB[id])o.posN[id]=n.slice(0,5000)}
+  for(const [id,c] of Object.entries(L.cust||{})){if(c&&typeof c.name==='string'&&PB[c.pos]&&KO.includes(c.kind))o.cust[id]={pos:c.pos,kind:c.kind,name:c.name.slice(0,80),to:PB[c.to]?c.to:'',s:okS(c.s)||'t',n:typeof c.n==='string'?c.n.slice(0,5000):''}}
+  return o;
+}
+try{S=clean(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+let saveT=0;
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({app:'arbre-jjb',v:1,at:new Date().toISOString(),...S}))}catch(e){toast('Impossible d’enregistrer sur ce téléphone')}},250);
+}
+function custList(){return Object.entries(S.cust).map(([id,c])=>({id,pos:c.pos,kind:c.kind,name:c.name,to:c.to||'',s:c.s,mine:true,cust:true,tip:''}))}
+function allT(){return T.concat(custList())}
+function techsOf(pid){return allT().filter(t=>t.pos===pid)}
+function tById(id){return allT().find(t=>t.id===id)}
+function stOf(t){if(t.cust)return okS(S.cust[t.id]&&S.cust[t.id].s)||'t';const p=S.prog[t.id];return (p&&okS(p.s))||t.s}
+function noteOf(t){if(t.cust)return (S.cust[t.id]&&S.cust[t.id].n)||'';const p=S.prog[t.id];return (p&&p.n)||''}
+function count(l){const c={f:0,p:0,w:0,t:0,n:0};l.forEach(t=>c[stOf(t)]++);return c}
+function pass(t){if(F.f&&stOf(t)!==F.f)return false;if(F.mine&&!t.mine)return false;if(!F.gi&&t.gi)return false;return true}
+
+/* ---------- morceaux d'interface ---------- */
+function segs(c){return ST.map(([k])=>c[k]?`<i class="s-${k}" style="flex:${c[k]}"></i>`:'').join('')}
+function ring(l){
+  const c=count(l),n=l.length||1,pct=c.f/n,L=2*Math.PI*19;
+  return `<svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="rt" cx="24" cy="24" r="19" fill="none" stroke-width="5"/><circle class="rv" cx="24" cy="24" r="19" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(L*pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 24 24)"/><text x="24" y="28.5" text-anchor="middle">${Math.round(pct*100)}%</text></svg>`;
+}
+const pill=s=>`<span class="pill pl-${s}">${SL[s]}</span>`;
+function badges(t){
+  return (t.cust?'<span class="bd me">Ajoutée</span>':t.mine?'<span class="bd me">Ton jeu</span>':'<span class="bd">Idée</span>')+(t.pri?'<span class="bd pr">Priorité</span>':'')+(t.gi?'<span class="bd">Kimono</span>':'')+(t.rules?'<span class="bd">Selon règlement</span>':'');
+}
+function posRow(p){
+  const l=techsOf(p.id),c=count(l);
+  return `<button class="prow" data-pos="${p.id}" type="button">${ring(l)}<span><b>${p.name}</b><small>${p.side} · ${pl(l.length,'technique')}${c.w?' · '+c.w+' à travailler':''}</small><span class="bar">${segs(c)}</span></span>${IC.chev}</button>`;
+}
+function techRow(t,showPos){
+  const s=stOf(t);
+  return `<button class="trow" data-t="${esc(t.id)}" type="button"><span class="sb s-${s}"></span><span><strong>${esc(t.name)}</strong><span class="bds">${showPos?`<span class="bd">${esc(posName(t.pos))}</span>`:''}${badges(t)}</span></span>${pill(s)}</button>`;
+}
+function miniCard(t){
+  const s=stOf(t);
+  return `<button class="mini" data-t="${esc(t.id)}" type="button">${pill(s)}<b>${esc(t.name)}</b><small>${esc(posName(t.pos))}</small></button>`;
+}
+function statusChips(){
+  return `<div class="chips" role="group" aria-label="Filtrer par statut"><button class="chip" type="button" data-f="" aria-pressed="${!F.f}">Toutes</button>${ST.map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${F.f===k}"><i class="dot d-${k}"></i>${l}</button>`).join('')}</div>`;
+}
+
+/* ---------- écrans ---------- */
+function vHome(){
+  const all=allT(),c=count(all);
+  const work=all.filter(t=>stOf(t)==='w');
+  return `<section class="hero"><p>Ton jeu aujourd’hui</p>
+  <div class="big"><b>${c.f}</b><span>techniques fiables<br>sur ${all.length}</span></div>
+  <div class="bar">${segs(c)}</div>
+  <div class="legend">${ST.map(([k,l])=>`<span><i class="dot d-${k}"></i>${c[k]} ${SLP[k][c[k]>1?1:0]}</span>`).join('')}</div></section>
+  ${work.length?`<h2 class="sec">À travailler <span>${work.length}</span></h2><div class="hscroll">${work.map(miniCard).join('')}</div>`:''}
+  ${COLS.map(([h,d],i)=>`<h2 class="sec">${h}</h2><p class="secd">${d}</p><div class="list">${P.filter(p=>p.col===i).map(posRow).join('')}</div>`).join('')}`;
+}
+function vPos(id){
+  const p=PB[id];if(!p)return vHome();
+  const l=techsOf(id),c=count(l);
+  const to=[...new Set(l.filter(t=>t.to&&t.to!==id&&PB[t.to]).map(t=>t.to))];
+  const from=[...new Set(allT().filter(t=>t.to===id&&t.pos!==id).map(t=>t.pos))];
+  const shown=l.filter(pass);
+  const groups=KO.map(k=>{const g=shown.filter(t=>t.kind===k);return g.length?`<h2 class="sec sm">${KIND[k]}</h2><div class="list">${g.map(t=>techRow(t)).join('')}</div>`:''}).join('');
+  const note=S.posN[id]||'';
+  return `<section class="phead"><p class="side">${p.side}</p><h1>${p.name}</h1><div class="bar">${segs(c)}</div><p class="pc">${pl(l.length,'technique')} · ${c.f} fiable${c.f>1?'s':''}${c.w?' · '+c.w+' à travailler':''}</p></section>
+  <div class="card feel"><b>Ressenti</b>${p.feel}</div>
+  ${to.length?`<p class="lbl">Tu peux enchaîner vers</p><div class="chips">${to.map(x=>`<button class="chip go" type="button" data-pos="${x}">${IC.arrow}${PB[x].name}</button>`).join('')}</div>`:''}
+  ${from.length?`<p class="lbl">On y arrive depuis</p><div class="chips">${from.map(x=>`<button class="chip" type="button" data-pos="${x}">${PB[x].name}</button>`).join('')}</div>`:''}
+  <details class="notes"${note?' open':''}><summary>Mes notes sur cette position <small>${note?'':'Vide'}</small></summary><textarea data-posnote="${id}" placeholder="Ce qui marche, contre quels profils, ce que t’a dit ton coach…" aria-label="Mes notes sur cette position">${esc(note)}</textarea></details>
+  <p class="lbl">Techniques</p>${statusChips()}
+  ${groups||'<p class="empty">Aucune technique avec ce filtre.</p>'}
+  <button class="btn ghost addb" type="button" data-add="${id}">${IC.plus}Ajouter une technique</button>`;
+}
+function vPlan(){
+  const all=allT();
+  const pri=all.filter(t=>t.pri),priOpen=pri.filter(t=>stOf(t)!=='f'),priDone=pri.length-priOpen.length;
+  const work=all.filter(t=>stOf(t)==='w'&&!t.pri);
+  const ne=all.filter(t=>stOf(t)==='n');
+  const tests=P.map(p=>[p,techsOf(p.id).filter(t=>stOf(t)==='t')]).filter(x=>x[1].length);
+  return `<section class="phead"><h1>Plan de travail</h1><p class="intro">Ce qui fera le plus progresser ton jeu, dans l’ordre.</p></section>
+  <h2 class="sec">Priorités conseillées <span>${priOpen.length}</span></h2>
+  <p class="secd">Elles corrigent tes points faibles ou ouvrent ton jeu debout.</p>
+  <div class="list">${priOpen.map(t=>techRow(t,true)).join('')||'<p class="empty">Toutes validées, bravo.</p>'}</div>
+  ${priDone?`<p class="done">✓ ${pl(priDone,'priorité')} déjà ${priDone>1?'validées':'validée'}</p>`:''}
+  ${work.length?`<h2 class="sec">À travailler <span>${work.length}</span></h2><div class="list">${work.map(t=>techRow(t,true)).join('')}</div>`:''}
+  ${ne.length?`<h2 class="sec">Pas encore évaluées <span>${ne.length}</span></h2><p class="secd">Note-les pour savoir où tu en es.</p><div class="list">${ne.map(t=>techRow(t,true)).join('')}</div>`:''}
+  ${tests.length?`<h2 class="sec">Idées à tester</h2><p class="secd">Par position, pour enrichir ton jeu petit à petit.</p><div class="list">${tests.map(([p,l])=>`<button class="prow" type="button" data-pos="${p.id}" data-ft="t">${ring(techsOf(p.id))}<span><b>${p.name}</b><small>${pl(l.length,'idée')} à tester</small></span>${IC.chev}</button>`).join('')}</div>`:''}`;
+}
+function vSearch(){
+  return `<div class="sbox"><input id="q" type="search" placeholder="Triangle, montée, guillotine…" aria-label="Chercher une technique" value="${esc(F.q)}" autocomplete="off"></div>
+  ${statusChips()}
+  <div class="tog"><button class="chip" type="button" data-mine="1" aria-pressed="${F.mine}">Mon jeu seulement</button><button class="chip" type="button" data-gi="1" aria-pressed="${F.gi}">Kimono inclus</button></div>
+  <div id="res"></div>`;
+}
+function results(){
+  const box=$('res');if(!box)return;
+  const q=norm(F.q.trim());
+  const r=allT().filter(t=>pass(t)&&(!q||norm(t.name+' '+t.tip+' '+posName(t.pos)+' '+(EN[t.id]||'')).includes(q)));
+  if(!r.length){box.innerHTML='<p class="empty">Aucune technique trouvée.</p>';return}
+  box.innerHTML=`<p class="grp">${pl(r.length,'technique')}</p>`+P.map(p=>{const g=r.filter(t=>t.pos===p.id);return g.length?`<p class="grp">${p.name}</p><div class="list">${g.map(t=>techRow(t)).join('')}</div>`:''}).join('');
+}
+function vStats(){
+  const all=allT(),c=count(all);
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  return `<section class="phead"><h1>Progrès</h1><p class="intro">Où tu en es, technique par technique.</p></section>
+  <div class="tiles"><button class="tile" type="button" data-fgo=""><b>${all.length}</b><span>Toutes</span></button>${ST.map(([k,l])=>`<button class="tile" type="button" data-fgo="${k}"><b>${c[k]}</b><span><i class="dot d-${k}"></i>${l}</span></button>`).join('')}</div>
+  <h2 class="sec">Par position</h2>
+  <div class="card prog">${P.map(p=>{const l=techsOf(p.id),k=count(l);return `<button class="pr2" type="button" data-pos="${p.id}"><span>${p.name}</span><small>${k.f}/${l.length} fiables</small><span class="bar">${segs(k)}</span></button>`}).join('')}</div>
+  <h2 class="sec">Tes données</h2>
+  <div class="stack">
+  <div class="card"><h3>Sauvegarde</h3><p>Tout reste sur ce téléphone, même hors connexion. Exporte une sauvegarde de temps en temps, ou pour passer sur un autre appareil.</p>
+  <div class="row2"><button class="btn" type="button" id="exp">Exporter</button><button class="btn alt" type="button" id="cpy">Copier</button></div>
+  <div class="row2" style="margin-top:10px"><label class="btn alt" style="cursor:pointer">Importer<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn alt" type="button" id="pst">Coller</button></div>
+  <div id="pbox" class="form" hidden><textarea id="ptxt" placeholder="Colle ici le texte de ta sauvegarde" aria-label="Texte de la sauvegarde"></textarea><button class="btn" type="button" id="pgo">Importer ce texte</button></div>
+  </div>
+  ${standalone?'':`<div class="card"><h3>Installer l’appli</h3><p>${ios?'Dans Safari : touche Partager, puis « Sur l’écran d’accueil ». L’appli s’ouvrira ensuite en plein écran, même sans connexion.':'Dans Chrome : menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».'}</p>${deferred?'<button class="btn" type="button" id="inst">Installer</button>':''}</div>`}
+  <div class="card"><h3>Coach IA et anciennes conversations</h3><p>Le coach qui répond directement dans l’appli fonctionne seulement dans la version Claude. Ici, « Demander à Claude » ouvre Claude avec la fiche déjà prête. Tes anciennes conversations sont restées dans la version Claude.</p><a class="btn alt" href="https://claude.ai/artifact/GZupBbE6xV3TYLJ46Dgnbd" target="_blank" rel="noopener">Ouvrir la version Claude</a></div>
+  <div class="card"><h3>Repartir de zéro</h3><p>Efface tes statuts, tes notes et tes techniques ajoutées sur ce téléphone.</p><button class="btn ghost danger" type="button" id="rst">Tout effacer</button></div>
+  <p class="small" style="text-align:center">Les explications sont des repères, pas des cours : valide chaque nouvelle technique avec ton coach, surtout les clés de jambes.</p>
+  </div>`;
+}
+
+/* ---------- navigation ---------- */
+let R={name:'home',pos:null},lastKey='',pendF;
+function parse(){
+  const h=location.hash.replace(/^#\/?/,'');
+  if(h.startsWith('p/'))return {name:'pos',pos:h.slice(2)};
+  if(h==='plan')return {name:'plan'};
+  if(h==='chercher')return {name:'search'};
+  if(h==='progres')return {name:'stats'};
+  return {name:'home'};
+}
+const TITLES={home:'Arbre JJB',plan:'Arbre JJB',search:'Chercher',stats:'Arbre JJB'};
+function render(anim){
+  const v=$('view');
+  const y=window.scrollY;
+  if(R.name==='pos')v.innerHTML=vPos(R.pos);
+  else if(R.name==='plan')v.innerHTML=vPlan();
+  else if(R.name==='search'){v.innerHTML=vSearch();results()}
+  else if(R.name==='stats')v.innerHTML=vStats();
+  else v.innerHTML=vHome();
+  $('back').hidden=R.name!=='pos';
+  $('tt').textContent=R.name==='pos'?(PB[R.pos]?PB[R.pos].name:''):TITLES[R.name];
+  const tab=R.name==='pos'?'home':R.name;
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(anim){v.classList.remove('in');void v.offsetWidth;v.classList.add('in');window.scrollTo(0,0)}
+  else window.scrollTo(0,y);
+}
+function route(){
+  const n=parse();
+  const key=n.name+':'+(n.pos||'');
+  if(key!==lastKey){F.f=pendF!==undefined?pendF:null;pendF=undefined;R=n;lastKey=key;render(true)}
+}
+window.addEventListener('hashchange',()=>{if(sheetOpen())closeSheet(null,true);route()});
+$('back').addEventListener('click',()=>{if(history.length>1&&navCount>0){history.back()}else location.hash='#/'});
+let navCount=0;window.addEventListener('hashchange',()=>{navCount++});
+
+/* ---------- feuille ---------- */
+const sheet=$('sheet'),panel=$('panel');
+let sheetId=null,after=null,lastFocus=null;
+const sheetOpen=()=>sheet.classList.contains('open');
+function openSheet(html,id){
+  lastFocus=document.activeElement;
+  $('sc').innerHTML=html;$('sc').scrollTop=0;sheetId=id||null;
+  sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.classList.add('lock');
+  try{history.pushState({sheet:1},'')}catch(e){}
+  setTimeout(()=>{const f=$('sc').querySelector('h2');if(f){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}},60);
+}
+function hideSheet(){
+  sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.classList.remove('lock');
+  panel.style.transform='';sheetId=null;
+  if(lastFocus&&document.body.contains(lastFocus))lastFocus.focus({preventScroll:true});
+}
+function closeSheet(then,noBack){
+  if(!sheetOpen()){if(then)then();return}
+  if(!noBack&&history.state&&history.state.sheet){after=then||null;history.back();return}
+  hideSheet();if(then)then();
+}
+window.addEventListener('popstate',()=>{if(sheetOpen()){hideSheet();const a=after;after=null;if(a)a();render(false)}});
+
+function techSheet(t){
+  const s=stOf(t);
+  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent((EN[t.id]||t.name)+' bjj');
+  return `<p class="side">${esc(posName(t.pos))} · ${KIND1[t.kind]}</p><h2 id="sh-t">${esc(t.name)}</h2><div class="bds">${badges(t)}</div>
+  ${t.tip?`<p class="tip">${esc(t.tip)}</p>`:''}
+  <p class="lbl">Ton statut</p>
+  <div class="stl" role="group" aria-label="Ton statut">${ST.map(([k,l,d])=>`<button class="sto s-${k}" type="button" data-st="${k}" aria-pressed="${k===s}"><i class="dot d-${k}"></i><span><b>${l}</b><small>${d}</small></span>${IC.check}</button>`).join('')}</div>
+  <p class="lbl">Ma note</p>
+  <textarea data-note="${esc(t.id)}" placeholder="Détails, avec qui ça marche, ce qui bloque…" aria-label="Ma note">${esc(noteOf(t))}</textarea>
+  <p class="saved" id="saved"></p>
+  <div class="acts">
+  <a class="btn" href="${yt}" target="_blank" rel="noopener">${IC.play}Voir des vidéos</a>
+  <button class="btn alt" type="button" data-askopen="1">${IC.chat}Demander à Claude</button>
+  <div class="ask" id="ask" hidden><p>Écris ta question : la fiche, ton statut et ta note sont ajoutés automatiquement.</p><textarea id="askq" placeholder="Ex. : pourquoi ils sortent de mon armbar ?" aria-label="Ta question pour Claude"></textarea><button class="btn" type="button" data-asksend="${esc(t.id)}">Copier et ouvrir Claude</button></div>
+  ${t.to&&PB[t.to]?`<button class="btn ghost" type="button" data-gopos="${t.to}">${IC.arrow}Mène à : ${posName(t.to)}</button>`:''}
+  ${t.cust?`<button class="btn ghost danger" type="button" data-del="${esc(t.id)}">Supprimer cette technique</button>`:''}
+  </div>`;
+}
+function addSheet(pid){
+  return `<p class="side">${posName(pid)}</p><h2 id="sh-t">Ajouter une technique</h2>
+  <form class="form" id="addf" data-pos="${pid}">
+  <input type="text" name="name" required maxlength="80" placeholder="Nom de la technique" aria-label="Nom de la technique">
+  <select name="kind" aria-label="Type">${KO.map(k=>`<option value="${k}">${KIND1[k]}</option>`).join('')}</select>
+  <select name="to" aria-label="Mène à"><option value="">Ne change pas de position</option>${P.filter(x=>x.id!==pid).map(x=>`<option value="${x.id}">Mène à : ${x.name}</option>`).join('')}</select>
+  <select name="s" aria-label="Statut">${ST.map(([k,l])=>`<option value="${k}"${k==='t'?' selected':''}>${l}</option>`).join('')}</select>
+  <button class="btn" type="submit">${IC.plus}Ajouter</button></form>`;
+}
+
+/* glisser vers le bas pour fermer */
+{
+  let y0=null,dy=0;
+  const start=e=>{if(e.target.closest('#grab')||($('sc').scrollTop<=0&&e.target.closest('.sc h2,.sc .side'))){y0=e.clientY;dy=0;panel.classList.add('drag');try{e.target.setPointerCapture(e.pointerId)}catch(_){}}};
+  const move=e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);panel.style.transform=`translateY(${dy}px)`};
+  const end=()=>{if(y0==null)return;panel.classList.remove('drag');y0=null;if(dy>110)closeSheet();else panel.style.transform=''};
+  panel.addEventListener('pointerdown',start);panel.addEventListener('pointermove',move);panel.addEventListener('pointerup',end);panel.addEventListener('pointercancel',end);
+}
+
+/* ---------- Claude ---------- */
+function coachPrompt(t,q){
+  const p=PB[t.pos];
+  return `Tu es un coach de JJB et de grappling expérimenté. Réponds-moi en français.
+
+Mon profil : ceinture blanche avancée, je m'entraîne 5 à 7 fois par semaine et je fais des compétitions. No-gi en priorité, gi aussi. Mes points forts : guillotine (front headlock, garde fermée) et prise de dos avec étranglement arrière. Mes points faibles : stabilité en montée, armbar (les gens sortent), demi-garde contre certains profils.
+
+Technique : ${t.name}
+Position : ${p?p.name+' ('+p.side+')':''}
+${t.tip?'Repère de ma fiche : '+t.tip+'\n':''}Mon statut : ${SL[stOf(t)]}
+Ma note : ${noteOf(t)||'aucune'}
+
+Explique pas à pas avec le pourquoi, reste court, dis-moi si un détail est débattu ou si tu n'es pas sûr (surtout gauche/droite), et rappelle la sécurité sur les clés.
+
+Ma question : ${q||'Explique-moi cette technique pas à pas, avec les erreurs fréquentes.'}`;
+}
+async function askClaude(id){
+  const t=tById(id);if(!t)return;
+  const q=($('askq')&&$('askq').value.trim())||'';
+  const text=coachPrompt(t,q);
+  let copied=false;
+  try{await navigator.clipboard.writeText(text);copied=true}catch(e){}
+  const a=document.createElement('a');a.href='https://claude.ai/new?q='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();
+  toast(copied?'Question copiée : colle-la dans Claude si elle n’apparaît pas':'Claude s’ouvre avec ta question');
+}
+
+/* ---------- actions ---------- */
+let toastT=0;
+function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+function setStatus(id,k){
+  const t=tById(id);if(!t)return;
+  if(t.cust)S.cust[id].s=k;else S.prog[id]={s:k,n:noteOf(t)};
+  save();buzz();
+  $('sc').querySelectorAll('.sto').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.st===k)));
+  render(false);
+}
+function exportData(){return JSON.stringify({app:'arbre-jjb',v:1,at:new Date().toISOString(),...S},null,1)}
+function importText(txt){
+  let L;try{L=JSON.parse(txt)}catch(e){toast('Ce texte n’est pas une sauvegarde valide');return}
+  if(!L||L.app!=='arbre-jjb'){toast('Ce n’est pas une sauvegarde de l’Arbre JJB');return}
+  const n=clean(L);
+  const k=Object.keys(n.prog).length+Object.keys(n.cust).length;
+  S=n;save();render(false);toast('Sauvegarde importée : '+pl(k,'technique'));
+}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button,[data-close]');if(!b)return;
+  const d=b.dataset;
+  if(d.close){closeSheet();return}
+  if(d.t){const t=tById(d.t);if(t)openSheet(techSheet(t),t.id);return}
+  if(d.pos){const go=()=>{pendF=d.ft||null;location.hash='#/p/'+d.pos};closeSheet(go);return}
+  if(d.gopos){closeSheet(()=>{location.hash='#/p/'+d.gopos});return}
+  if(d.st&&sheetId){setStatus(sheetId,d.st);return}
+  if(d.f!==undefined){F.f=d.f||null;if(R.name==='search'){document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.f||null)===F.f)));results()}else render(false);return}
+  if(d.mine){F.mine=!F.mine;b.setAttribute('aria-pressed',String(F.mine));results();return}
+  if(d.gi){F.gi=!F.gi;b.setAttribute('aria-pressed',String(F.gi));results();return}
+  if(d.fgo!==undefined){pendF=d.fgo||null;F.q='';location.hash='#/chercher';return}
+  if(d.add){openSheet(addSheet(d.add));setTimeout(()=>{const i=$('addf');if(i)i.elements.name.focus()},350);return}
+  if(d.askopen){const a=$('ask');a.hidden=!a.hidden;if(!a.hidden)setTimeout(()=>$('askq').focus(),30);return}
+  if(d.asksend){askClaude(d.asksend);return}
+  if(d.del){
+    if(d.sure){delete S.cust[d.del];save();closeSheet();render(false);toast('Technique supprimée')}
+    else{d.sure='1';b.textContent='Toucher encore pour confirmer'}
+    return;
+  }
+  if(b.id==='exp'){
+    const blob=new Blob([exportData()],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='arbre-jjb-'+new Date().toLocaleDateString('fr-CH').replace(/\./g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast('Sauvegarde exportée');return;
+  }
+  if(b.id==='cpy'){try{await navigator.clipboard.writeText(exportData());toast('Sauvegarde copiée : garde-la dans tes notes')}catch(err){toast('Copie impossible sur ce navigateur')}return}
+  if(b.id==='pst'){const p=$('pbox');p.hidden=!p.hidden;if(!p.hidden)$('ptxt').focus();return}
+  if(b.id==='pgo'){importText($('ptxt').value);return}
+  if(b.id==='inst'&&deferred){deferred.prompt();deferred=null;return}
+  if(b.id==='rst'){
+    if(d.sure){S={prog:{},posN:{},cust:{}};save();render(false);toast('Tout est effacé')}
+    else{d.sure='1';b.textContent='Toucher encore pour tout effacer'}
+    return;
+  }
+});
+const noteT={};
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='q'){F.q=el.value;results();return}
+  if(el.dataset.note){
+    const id=el.dataset.note,t=tById(id);if(!t)return;
+    if(t.cust)S.cust[id].n=el.value;else S.prog[id]={s:stOf(t),n:el.value};
+    clearTimeout(noteT[id]);$('saved').textContent='…';
+    noteT[id]=setTimeout(()=>{save();const s=$('saved');if(s)s.textContent='Enregistré'},400);return;
+  }
+  if(el.dataset.posnote){S.posN[el.dataset.posnote]=el.value;save()}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='imp'){const f=e.target.files&&e.target.files[0];if(f)f.text().then(importText);e.target.value=''}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('#addf');if(!f)return;
+  e.preventDefault();
+  const name=f.elements.name.value.trim();if(!name)return;
+  const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  S.cust[id]={pos:f.dataset.pos,kind:f.elements.kind.value,name:name.slice(0,80),to:f.elements.to.value,s:f.elements.s.value,n:''};
+  save();closeSheet();render(false);toast('Technique ajoutée');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen())closeSheet()});
+
+/* ---------- installation et hors ligne ---------- */
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(R.name==='stats')render(false)});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+route();
+}
+</script>
+</body>
+</html>
