@@ -6,7 +6,7 @@ Ouvrir https://cedricschonmann-design.github.io/Revisions/ dans Safari, puis Par
 
 ## QCM Personal Trainer
 
-Révision de l'examen écrit Personal Trainer : 398 questions, examen blanc chronométré, révision par thème et des erreurs.
+Révision de l'examen écrit Personal Trainer : 348 questions, examen blanc chronométré, révision par thème et des erreurs.
 
 Ouvrir https://cedricschonmann-design.github.io/Revisions/qcm-pt/ dans Safari, puis Partager → « Sur l'écran d'accueil ».
 
